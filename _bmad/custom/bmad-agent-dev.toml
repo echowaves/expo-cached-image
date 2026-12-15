@@ -1,0 +1,7 @@
+# Team policy: exact dependency version pinning (security).
+# Appended to Amelia's default persistent_facts.
+
+[agent]
+persistent_facts = [
+  "Security policy — exact dependency pinning: every dependency (including devDependencies) must be declared and installed at an exact full version (major.minor.patch, e.g. 1.2.3). Never use range specifiers (^, ~, >=, *, latest) in manifests or install commands — use e.g. `npm install pkg@1.2.3 --save-exact`, never `npm install pkg`. Version ranges let the resolver silently pull newly published releases at install time, which is how supply-chain and typosquatting attacks slip in; exact pinning guarantees the resolved version is the audited version.",
+]
